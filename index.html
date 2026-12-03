@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyson Store</title>
+  <style>
+    :root {
+      --bg: #080b10;
+      --card: #101520;
+      --card-2: #161d2c;
+      --text: #f3f6fb;
+      --muted: #97a5bf;
+      --line: rgba(255, 255, 255, 0.08);
+      --blue: #3b82f6;
+      --dc: #5865f2;
+      --ig: #e1306c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(88, 101, 242, 0.14), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8, 11, 16, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 64px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-size: 1.3rem; font-weight: 800; }
+    .brand span { color: var(--blue); }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-dc { background: var(--dc); color: #fff; }
+    .btn-ig { background: var(--ig); color: #fff; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border-color: var(--line); }
+
+    .hero { padding: 48px 0 28px; }
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.25; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 720px; margin-bottom: 20px; }
+
+    section { padding: 30px 0; }
+    .sec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .sec-top h2 { font-size: 1.45rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .special { display: inline-block; font-size: 0.82rem; color: #93c5fd; font-weight: 700; margin-bottom: 10px; }
+
+    .pay-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+
+    form {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    .summary {
+      display: none;
+      background: var(--card-2);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 10px;
+      padding: 14px;
+      white-space: pre-line;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 34px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">Tyson <span>Store</span></a>
+      <div class="actions">
+        <a href="https://discord.com/users/hamzeh07475" target="_blank" rel="noopener noreferrer" class="btn btn-dc">Discord: hamzeh07475</a>
+        <a href="https://www.instagram.com/7amzeh09/" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram: 7amzeh09</a>
+        <a href="#order" class="btn btn-blue">اطلب الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag-pill">Tyson Store • خدمات خاصة للستريمرز والمنصات</span>
+      <h1>حلول بوتات، ويب، وإضافات بث، وخدمات منصات بتفصيل خاص</h1>
+      <p>
+        كل خدمة تُجهّز حسب طلبك: بوتات Discord، صفحات ستريمر، إضافات OBS، باقة التأسيس، وخدمات متابعين ومشاهدات Kick وTikTok ومنصات التواصل.
+      </p>
+      <div class="actions">
+        <a href="#services" class="btn btn-blue">استعراض الخدمات</a>
+        <a href="#payment" class="btn btn-ghost">طرق الدفع</a>
+        <a href="https://discord.com/users/hamzeh07475" target="_blank" rel="noopener noreferrer" class="btn btn-dc">فتح Discord</a>
+        <a href="https://www.instagram.com/7amzeh09/" target="_blank" rel="noopener noreferrer" class="btn btn-ig">فتح Instagram</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="sec-top">
+        <div>
+          <h2>الخدمات والباقات</h2>
+          <p class="muted">جميع الخدمات خاصة بدون أسعار ثابتة.</p>
+        </div>
+        <div class="filters">
+          <button class="chip active" onclick="filterCards('all', this)">الكل</button>
+          <button class="chip" onclick="filterCards('dev', this)">بوتات وويب</button>
+          <button class="chip" onclick="filterCards('stream', this)">بث وباقات</button>
+          <button class="chip" onclick="filterCards('social', this)">Kick و TikTok</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" data-cat="dev">
+          <div>
+            <div class="card-code">01 / DISCORD BOT</div>
+            <h3>بوت Discord خاص وحماية</h3>
+            <p class="muted">حماية سيرفر، سجلات، تذاكر، وإشعارات بث تلقائية حسب المواصفات.</p>
+          </div>
+          <div>
+            <span class="special">طلب خاص حسب المواصفات</span>
+            <button class="btn btn-ghost" style="width:100%" onclick="chooseService('بوت Discord خاص وحماية')">اختيار الخدمة</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="dev">
+          <div>
+            <div class="card-code">02 / STREAMER PAGE</div>
+            <h3>صفحة ستريمر شخصية</h3>
+            <p class="muted">روابط البث، جدول البث، ومواصفات الجهاز بتصميم نظيف وسريع.</p>
+          </div>
+          <div>
+            <span class="special">طلب خاص حسب المواصفات</span>
+            <button class="btn btn-ghost" style="width:100%" onclick="chooseService('صفحة ستريمر شخصية')">اختيار الخدمة</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="stream">
+          <div>
+            <div class="card-code">03 / OBS WIDGETS</div>
+            <h3>إضافات OBS للبث</h3>
+            <p class="muted">عناصر وأهداف وتنبيهات ويب خفيفة للشاشة أثناء البث.</p>
+          </div>
+          <div>
+            <span class="special">طلب خاص حسب المواصفات</span>
+            <button class="btn btn-ghost" style="width:100%" onclick="chooseService('إضافات OBS للبث')">اختيار الخدمة</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="stream">
+          <div>
+            <div class="card-code">04 / FULL BUNDLE</div>
+            <h3>باقة تأسيس الستريمر الخاصة</h3>
+            <p class="muted">بوت Discord خاص + صفحة شخصية + ضبط أولي كامل.</p>
+          </div>
+          <div>
+            <span class="special">تُحدّد حسب الاتفاق</span>
+            <button class="btn btn-blue" style="width:100%" onclick="chooseService('باقة تأسيس الستريمر الخاصة')">اطلب الباقة</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="social">
+          <div>
+            <div class="card-code">05 / KICK & TIKTOK</div>
+            <h3>خدمات Kick و TikTok</h3>
+            <p class="muted">متابعين ومشاهدات وتفاعل لحسابات وبثوث Kick وTikTok حسب الطلب.</p>
+          </div>
+          <div>
+            <span class="special">طلب خاص حسب الكمية</span>
+            <button class="btn btn-ghost" style="width:100%" onclick="chooseService('خدمات Kick و TikTok')">اختيار الخدمة</button>
+          </div>
+        </article>
+
+        <article class="card" data-cat="social">
+          <div>
+            <div class="card-code">06 / SOCIAL PLATFORMS</div>
+            <h3>خدمات منصات التواصل</h3>
+            <p class="muted">دعم وتفاعل لمنصات تواصل إضافية حسب التفاصيل والطلب.</p>
+          </div>
+          <div>
+            <span class="special">طلب خاص حسب التفاصيل</span>
+            <button class="btn btn-ghost" style="width:100%" onclick="chooseService('خدمات منصات التواصل')">اختيار الخدمة</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="payment">
+      <div class="sec-top">
+        <div>
+          <h2>طرق الدفع</h2>
+          <p class="muted">انسخ بيانات الدفع بضغطة واحدة وأكّد التفاصيل عبر Discord أو Instagram.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>CliQ (كليك)</h3>
+            <p class="muted">تحويل فوري محلي.</p>
+            <div class="pay-box">
+              <span><strong>0790740659</strong></span>
+              <button class="btn btn-ghost" onclick="copyText('0790740659')">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>PayPal (بايبال)</h3>
+            <p class="muted">تحويل عبر PayPal.</p>
+            <div class="pay-box">
+              <span><strong>hmzhmhasnh19@gmail.com</strong></span>
+              <button class="btn btn-ghost" onclick="copyText('hmzhmhasnh19@gmail.com')">نسخ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="sec-top">
+        <div>
+          <h2>تجهيز طلب خاص</h2>
+          <p class="muted">عبّئ البيانات لتجهيز الملخص ثم افتح حسابك المفضل.</p>
+        </div>
+      </div>
+
+      <form id="orderForm">
+        <input id="clientName" type="text" placeholder="اسمك أو اسم الحساب / السيرفر" required />
+        <input id="clientHandle" type="text" placeholder="حسابك في Discord أو Instagram" required />
+        <select id="servicePick">
+          <option>بوت Discord خاص وحماية</option>
+          <option>صفحة ستريمر شخصية</option>
+          <option>إضافات OBS للبث</option>
+          <option>باقة تأسيس الستريمر الخاصة</option>
+          <option>خدمات Kick و TikTok</option>
+          <option>خدمات منصات التواصل</option>
+        </select>
+        <select id="payPick">
+          <option>CliQ (0790740659)</option>
+          <option>PayPal (hmzhmhasnh19@gmail.com)</option>
+        </select>
+        <textarea id="details" placeholder="اكتب تفاصيل الطلب الخاص..."></textarea>
+        <button type="submit" class="btn btn-blue">تجهيز الملخص</button>
+
+        <div id="summaryBox" class="summary"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" onclick="copySummary()">نسخ الملخص</button>
+          <a href="https://discord.com/users/hamzeh07475" target="_blank" rel="noopener noreferrer" class="btn btn-dc">فتح Discord (hamzeh07475)</a>
+          <a href="https://www.instagram.com/7amzeh09/" target="_blank" rel="noopener noreferrer" class="btn btn-ig">فتح Instagram (7amzeh09)</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>© 2026 Tyson Store. All rights reserved. Hamza Mahasneh.</div>
+    <div class="actions">
+      <a href="https://discord.com/users/hamzeh07475" target="_blank" rel="noopener noreferrer">Discord: hamzeh07475</a>
+      <span>•</span>
+      <a href="https://www.instagram.com/7amzeh09/" target="_blank" rel="noopener noreferrer">Instagram: 7amzeh09</a>
+    </div>
+  </footer>
+
+  <script>
+    let summaryText = "";
+
+    function filterCards(cat, btn) {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".card[data-cat]").forEach(card => {
+        card.style.display = (cat === "all" || card.dataset.cat === cat) ? "flex" : "none";
+      });
+    }
+
+    function chooseService(name) {
+      document.getElementById("servicePick").value = name;
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyText(val) {
+      navigator.clipboard.writeText(val);
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      summaryText =
+        "Tyson Store - طلب خاص\n" +
+        "الاسم/الحساب: " + document.getElementById("clientName").value.trim() + "\n" +
+        "حساب التواصل: " + document.getElementById("clientHandle").value.trim() + "\n" +
+        "الخدمة: " + document.getElementById("servicePick").value + "\n" +
+        "الدفع: " + document.getElementById("payPick").value + "\n" +
+        "التفاصيل: " + (document.getElementById("details").value.trim() || "لا يوجد");
+
+      const box = document.getElementById("summaryBox");
+      box.textContent = summaryText;
+      box.style.display = "block";
+    });
+
+    function copySummary() {
+      if (summaryText) navigator.clipboard.writeText(summaryText);
+    }
+  </script>
+</body>
+</html>
